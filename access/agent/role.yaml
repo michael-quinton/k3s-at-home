@@ -1,0 +1,25 @@
+---
+# What the agent may read. Kubernetes denies anything that isn't listed.
+# This grants nothing by itself: a RoleBinding decides who gets it and where.
+#
+# Left out on purpose:
+#   secrets, configmaps         may hold sensitive values
+#   pods/exec, */proxy          would let it act on apps, not just look at them
+#   create/update/patch/delete  it proposes changes by PR instead
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: agent-read-only
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "events"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs: ["get"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list"]
+  - apiGroups: ["discovery.k8s.io"]
+    resources: ["endpointslices"]
+    verbs: ["get", "list"]

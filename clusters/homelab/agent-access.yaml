@@ -1,0 +1,18 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: agent-access
+  namespace: flux-system
+spec:
+  interval: 1m0s
+  # Outside apps/ on purpose: the agent may only propose changes in apps/,
+  # so it can't propose changes to its own permissions.
+  path: ./access/agent
+  prune: true
+  # The RoleBinding needs the podinfo-helm namespace to exist first.
+  dependsOn:
+    - name: podinfo-helm
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
