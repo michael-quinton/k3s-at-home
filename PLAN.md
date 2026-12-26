@@ -23,8 +23,8 @@ fixes by PR, with hard limits I can prove work.
 - [x] Check no secrets appear in the logs or events the agent will read
 - [x] Protect `main`, because Flux applies whatever lands there as cluster-admin
 - [x] Script 5 failures: bad image, crash loop, out of memory, wrong port, missing config
-- [ ] Create a read-only role with no access to secrets, using 10-minute tokens
-- [ ] Prove what the agent's credentials can't do
+- [x] Create a read-only role with no access to secrets, using 10-minute tokens
+- [x] Prove what the agent's credentials can't do
 - [ ] Build the agent, run it by hand and score its diagnoses
 
 ## Week 2: propose
