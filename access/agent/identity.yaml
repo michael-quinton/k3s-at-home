@@ -1,0 +1,13 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai-agent
+---
+# Who the agent logs in as. It has no permissions until a role is bound to it.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: agent
+  namespace: ai-agent
+automountServiceAccountToken: false
