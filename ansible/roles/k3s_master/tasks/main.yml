@@ -1,6 +1,6 @@
 ---
 - name: Install K3s on master
-  shell: curl -sfL {{ k3s_install_script }} | sh -
+  shell: curl -sfL {{ k3s_install_script }} | INSTALL_K3S_VERSION={{ k3s_version }} sh -
   args:
     creates: /usr/local/bin/k3s
 

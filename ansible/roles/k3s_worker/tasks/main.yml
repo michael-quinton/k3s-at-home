@@ -2,6 +2,7 @@
 - name: Join worker to cluster
   shell: >
     curl -sfL {{ k3s_install_script }} |
+    INSTALL_K3S_VERSION={{ k3s_version }}
     K3S_URL=https://{{ k3s_master_ip }}:6443
     K3S_TOKEN={{ hostvars[groups['master'][0]]['node_token']['content'] | b64decode | trim }}
     sh -
